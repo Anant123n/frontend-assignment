@@ -1,58 +1,58 @@
-# Frontend assignment: "What do I do first?"
+# Studio Triage — "All work" Redesign
 
-This repo is a working copy of one screen from a production studio's work tracker: **All work**, a list of 50 jobs across 5 clients. Every item has the same visual weight, so the late and blocked work hides among the rest.
+A React + Tailwind CSS redesign of the production studio's **All work** tracker (`50` jobs across `5` clients), built so a producer or team member opening the screen at **10:00 AM** can answer the three most important questions in **under 5 seconds**.
 
-![The starting screen](docs/starting-screen.png)
+## The 3 Questions at 10:00 AM
 
-All names, clients and brands in this repo are made up.
+1. **What is on fire right now — what's overdue or blocked?**
+   - Answered immediately by the **10 AM Triage Summary** strip at the top (`Overdue`, `Blocked`, `Due Today`, `Client Review`) and the **Needs Attention Now** section pinned at the top, sorted by most overdue and highest priority with relative due badges (`3d overdue`, `Due today`) and left-border urgency accents.
+2. **What am I (or my team) responsible for today?**
+   - Answered in one click via the **Owner** filter bar (`Everyone`, `RM · Riya`, `PS · Pranav`, etc., with active job counts), plus owner avatar badges on every row and full names/roles in the detail drawer.
+3. **Where does active client work stand, and what's waiting on clients vs. us?**
+   - Answered via **Client** filter pills (with a red indicator dot on clients that have overdue or blocked jobs), a dedicated **Waiting on Client** section, and **Completed** items collapsed by default so finished work never buries open deliverables.
 
-## Your task
+---
 
-**1. Decide what matters (in your notes).** Write down the 3 questions a person opening this screen at 10 am most wants answered.
+## What Was Removed, Grouped, and Moved (and Why)
 
-**2. Redesign the screen so each of those questions can be answered in under 5 seconds.** You may remove, group, hide behind a click, or reorder anything. You may not drop information the person needs.
+- **Removed:**
+  - **Static, non-functional left sidebar** (`Shoots`, `Post`, `Deliveries`, `Admin`, `Hiring` and dead client links): It consumed `218px` of horizontal space on laptops, broke on phones, and offered no working navigation. Removing it gives 100% of the viewport width to triage on both laptop and phone.
+  - **Flat, equal-weight 9-column table**: Replaced with scannable triage rows on desktop and compact cards on mobile.
+- **Grouped:**
+  - **Triage Sections**: Work is grouped into *Needs Attention Now* (overdue + blocked), *Due Today*, *Waiting on Client*, *Upcoming & Active*, and *Completed* (collapsed by default).
+  - **Top KPI Summary Strip**: *Overdue*, *Blocked*, *Due Today*, and *Client Review* counts are grouped into clickable filter cards at the top.
+- **Moved (hidden behind a click, zero data dropped):**
+  - **Secondary metadata (`ID`, full `YYYY-MM-DD` date, full owner names & roles, `Deliverable Type` details)**: Moved into a slide-over **Detail Drawer** when clicking any item, keeping the main list fast to scan while preserving every field from `data/work-items.json` and `data/people-and-clients.json`.
 
-**3. Build it here.** Change this page in place: HTML/CSS/JS, or move it to React or any framework you like. It must:
+---
 
-- work on a laptop screen and a phone screen, in light and dark themes
-- read the real data from `data/` (filters must work on the data, not on a hard-coded mockup)
-- show three states: normal, empty (no data), and overloaded (5x the normal data)
+## Features & States
 
-**Time:** about 5 hours in total. Take up to 5 days.
+- **Responsive**: Works cleanly on laptop and phone viewports.
+- **Light & Dark Themes**: Warm editorial paper theme (`#f4f1e6`) and matching dark charcoal theme (`#141310`) with a manual toggle persisted in `localStorage`.
+- **Real Data & Working Filters**: Reads `data/work-items.json` and `data/people-and-clients.json`. Supports search, KPI triage filters, Owner, Client, Status, Priority, Type, and multiple sort orders.
+- **Three Data States** (switchable in the top bar):
+  - **Normal (50)**: The 50 studio jobs from `data/work-items.json`.
+  - **Empty (0)**: Clean empty state with a one-click restore button.
+  - **5× Overload (250)**: Deterministic 5× expansion of the real dataset, handled with collapsible sections and progressive "Show more" pagination so 250 items stay fast and scannable.
 
-**AI tools are allowed.** Add a short note on how you used them.
+---
 
-## Run it
+## How AI Tools Were Used
 
-No install needed. From this folder:
+An AI coding assistant was used to accelerate scaffolding the Vite + React + Tailwind CSS setup, implementing the responsive components, generating the deterministic 5× overload dataset helper, and verifying the production build and Vercel deployment. All design decisions (the 3 10 AM questions, triage hierarchy, and metadata placement) were structured around the studio workflow.
+
+---
+
+## Run Locally
 
 ```bash
-python3 -m http.server 8000
-# or: npx serve .
+npm install
+npm run dev
 ```
 
-Then open http://localhost:8000. (Opening `index.html` directly won't load the data, because browsers block `fetch` from `file://`.)
+Build for production:
 
-## The data
-
-- `data/work-items.json`: `today` (treat this as the current date) and the 50 `items`. Each has `id`, `title`, `client`, `brand`, `type`, `status` (`todo`, `in_progress`, `client_review`, `blocked`, `done`), `priority` (`low`, `normal`, `high`, `urgent`), `owners` (initials) and `due` (YYYY-MM-DD).
-- `data/people-and-clients.json`: who the initials belong to, and each client's brands.
-
-You may add fields if your design needs them; say which and why.
-
-## How to submit
-
-1. Click **Use this template** (or fork) to make your own copy, and work there. Please don't open pull requests against this repo.
-2. Commit as you go: we read your commit history to see how the design changed.
-3. Deploy it (Vercel, Netlify or GitHub Pages) and send us:
-   - the link to your repo
-   - the live link
-   - a short note (max 1 page): your 3 questions, and what you removed, grouped and moved, and why.
-
-## What we look at
-
-- **Clarity and hierarchy:** the 3 questions are answerable at a glance; late work is obvious without reading.
-- **What you cut or grouped, and why:** clear reasons tied to what the person needs.
-- **Built page quality:** the live link works on phone and laptop, with real data and both themes.
-- **States and real data:** empty and overloaded states handled well.
-- **Consistency:** the same spacing, type sizes and colours throughout.
+```bash
+npm run build
+```
